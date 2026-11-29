@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语音合成应用效果评估</title>
+<style>
+  /* 视觉风格对齐主站：MC 木质 / 羊皮纸 / 像素标题 / 硬边框硬投影 */
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5e6c8;color:#3e2723;line-height:1.8;
+       font-family:"Microsoft YaHei","PingFang SC",-apple-system,system-ui,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+  header{text-align:center;padding:12px 0 18px;border-bottom:3px solid #5d4037;margin-bottom:16px}
+  header .eyebrow{font-size:12px;color:#8d6e63;letter-spacing:.1em}
+  header h1{font-family:'Press Start 2P',"ZCOOL QingKe HuangYou","Microsoft YaHei",monospace;
+            font-size:14px;line-height:2;letter-spacing:1px;margin:10px 0 8px;color:#3e2723}
+  header .sub{font-size:12px;color:#8d6e63}
+  .card{background:#fbf3dd;border:3px solid #5d4037;border-radius:0;margin:0 0 14px;
+        padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.25)}
+  .card h2{font-family:'Press Start 2P',"ZCOOL QingKe HuangYou","Microsoft YaHei",monospace;
+           font-size:12px;line-height:2;letter-spacing:1px;margin:0 0 10px;color:#7a4a1f}
+  .card h3{font-size:13px;margin:14px 0 6px;color:#5d4037}
+  .card h3:first-of-type{margin-top:6px}
+  .quote{background:#efe0bb;border-left:4px solid #8d6e63;padding:10px 14px;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  th,td{border:1px solid #a0785a;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#e8d5a3;font-weight:600;white-space:nowrap}
+  .audio-item{padding:10px 0;border-bottom:1px dashed #a0785a}
+  .audio-item:last-child{border-bottom:0;padding-bottom:0}
+  .audio-item .meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .audio-item .name{font-weight:600;font-family:'Press Start 2P',"ZCOOL QingKe HuangYou","Microsoft YaHei",monospace;
+                    font-size:11px;letter-spacing:1px;color:#5d4037}
+  .audio-item .desc{font-size:12px;color:#8d6e63}
+  audio{width:100%;height:40px}
+  .missing{font-size:12px;color:#7a1f1f;margin:6px 0 0}
+  p{margin:6px 0;font-size:14px}
+  ul{margin:6px 0;padding-left:20px;font-size:14px}
+  li{margin:4px 0}
+  .result{background:#f2e7cd;border:1px solid #a0785a;padding:10px 14px;margin:6px 0;font-size:14px}
+  footer{text-align:center;color:#8d6e63;font-size:12px;margin-top:18px}
+  @media(max-width:640px){
+    header h1{font-size:12px}
+    .card{padding:10px 10px}
+    th,td{padding:6px 7px}
+    .card h2{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">评估 AI 应用 · 作业</div>
+    <h1>语音合成应用效果评估</h1>
+    <div class="sub">同一段小说文本的三版本对照测评</div>
+  </header>
+
+  <div class="card">
+    <h2>一、测试文本</h2>
+    <div class="quote">夜色渐深，窗外的雨淅淅沥沥。她攥着那封泛黄的信，手微微发抖。「三年了，」她轻声说，「你终于回来了。」</div>
+  </div>
+
+  <div class="card">
+    <h2>二、测试版本</h2>
+    <table>
+      <tr><th>版本</th><th>生成工具</th><th>音色与指令</th></tr>
+      <tr><td>版本 1<br>无指令版</td><td>Qwen3-TTS</td><td>speaker：Serena；未添加任何指令</td></tr>
+      <tr><td>版本 2<br>有指令版</td><td>Qwen3-TTS</td><td>speaker：Serena；指令：「低沉、缓慢，带着克制的悲伤；『三年了』前稍作停顿，『你终于回来了』轻声收尾。」</td></tr>
+      <tr><td>版本 3<br>百度版</td><td>百度翻译语音接口</td><td>默认朗读，无情绪指令</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>三、语音试听</h2>
+
+    <div class="audio-item">
+      <div class="meta"><span class="name">版本 1　无指令版</span><span class="desc">Qwen3-TTS · Serena</span></div>
+      <audio controls preload="metadata" src="tts/qwen_no_instruction.wav"></audio>
+      <p class="missing">音频文件尚未上传：public/tts/qwen_no_instruction.wav</p>
+    </div>
+
+    <div class="audio-item">
+      <div class="meta"><span class="name">版本 2　有指令版</span><span class="desc">Qwen3-TTS · Serena · 含风格指令</span></div>
+      <audio controls preload="metadata" src="tts/qwen_with_instruction.wav"></audio>
+      <p class="missing">音频文件尚未上传：public/tts/qwen_with_instruction.wav</p>
+    </div>
+
+    <div class="audio-item">
+      <div class="meta"><span class="name">版本 3　百度版</span><span class="desc">百度翻译语音接口</span></div>
+      <audio controls preload="metadata" src="tts/baidu_tts.mp3"></audio>
+      <p class="missing">音频文件尚未上传：public/tts/baidu_tts.mp3</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>四、评估结论</h2>
+
+    <h3>1. 指令对生成效果的影响</h3>
+    <div class="result">有无指令对生成的语音质量有着显著影响。在 speaker 同为 Serena 的情况下，添加了指令的版本在情绪表达上更好。</div>
+
+    <h3>2. 与百度翻译语音接口的对照</h3>
+    <div class="result">Qwen3-TTS 与百度翻译语音接口生成的版本都无明显的错字，但有了 AI 大模型的加成，Qwen3-TTS 生成的语音明显更接近自然声，其自然度比后者要高出不少。</div>
+
+    <h3>3. 观察到的问题</h3>
+    <div class="result">可能是音频时间较短和标点问题，两个版本在结尾处的轻音字「了」没处理好，而且过程中的气声感觉有点突兀。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、本测评局限性</h2>
+    <ul>
+      <li>只测了一段文本。</li>
+      <li>只有个人感受，缺乏普适性。</li>
+      <li>缺乏数据支撑，精确化不足。</li>
+      <li>测试变量单一，只改变了指令的有无。</li>
+    </ul>
+  </div>
+
+  <footer>评估 AI 应用作业 · 语音合成</footer>
+
+</div>
+
+<script>
+  // 音频文件存在并成功读取元数据后，隐藏"尚未上传"提示
+  document.querySelectorAll('.audio-item').forEach(function (item) {
+    var audio = item.querySelector('audio')
+    var tip = item.querySelector('.missing')
+    if (!audio || !tip) return
+    var ok = function () { tip.style.display = 'none' }
+    audio.addEventListener('loadedmetadata', ok)
+    audio.addEventListener('canplay', ok)
+    if (audio.readyState >= 1) ok()
+  })
+</script>
+</body>
+</html>
